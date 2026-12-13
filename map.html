@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CampusConnect campus life information.">
+  <title>CampusConnect | Campus Map</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark campus-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">CampusConnect</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="dining.html">Dining</a></li>
+          <li class="nav-item"><a class="nav-link active" href="map.html" aria-current="page">Campus Map</a></li>
+          <li class="nav-item"><a class="nav-link" href="resources.html">Resources</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+<main class="container py-5">
+
+  <header class="page-heading"><p class="eyebrow">FIND YOUR WAY</p><h1>Campus Map</h1><p>Explore key campus locations and see where services are located.</p></header>
+  <div class="row g-4">
+    <div class="col-lg-8"><section class="content-panel">
+      <h2 class="h4">Interactive map</h2>
+      <p class="small text-secondary">Starter map centered on Newberry, South Carolina. Update the map center and markers to match your campus.</p>
+      <div id="campus-map" class="campus-map" role="region" aria-label="Interactive map showing sample campus locations"></div>
+      <noscript><p>Enable JavaScript to use the interactive map. A list of sample locations is provided beside the map.</p></noscript>
+    </section></div>
+    <div class="col-lg-4"><section class="content-panel">
+      <h2 class="h4">Important locations</h2>
+      <label for="place-search" class="form-label">Find a location</label><input id="place-search" class="form-control mb-3" type="search" placeholder="Search locations">
+      <div id="place-list" class="list-group">
+        <button class="list-group-item list-group-item-action place-item" type="button" data-lat="34.2765" data-lng="-81.6187" data-name="Library">Library <span class="d-block small text-secondary">Study and research</span></button>
+        <button class="list-group-item list-group-item-action place-item" type="button" data-lat="34.2770" data-lng="-81.6178" data-name="Dining Hall">Dining Hall <span class="d-block small text-secondary">Dining services</span></button>
+        <button class="list-group-item list-group-item-action place-item" type="button" data-lat="34.2758" data-lng="-81.6195" data-name="Athletic Center">Athletic Center <span class="d-block small text-secondary">Sports and recreation</span></button>
+      </div>
+    </section></div>
+  </div>
+
+</main>
+<footer class="site-footer"><div class="container d-flex flex-wrap justify-content-between gap-2"><span>© <span id="current-year"></span> CampusConnect</span><span>A student-focused campus life guide.</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="js/map.js"></script>
+</body>
+</html>
