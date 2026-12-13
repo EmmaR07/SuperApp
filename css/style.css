@@ -1,4 +1,6 @@
 /* CampusConnect custom styles. Bootstrap handles the responsive grid and components. */
+
+/* Centralized color tokens make the site's visual theme easier to maintain. */
 :root {
   --campus-navy: #17324d;
   --campus-blue: #245b82;
@@ -7,36 +9,98 @@
   --campus-muted: #617080;
   --campus-paper: #f5f7fa;
 }
-body { color: var(--campus-ink); background: var(--campus-paper); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+/* Apply a consistent base font, text color, and page background. */
+body {
+  color: var(--campus-ink);
+  background: var(--campus-paper);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Shared navigation uses the darkest theme color for contrast with its links. */
 .campus-nav { background: var(--campus-navy); }
 .navbar-brand { letter-spacing: .2px; }
 .nav-link { color: rgba(255,255,255,.82); }
-.nav-link:hover, .nav-link:focus, .nav-link.active { color: #fff; text-decoration: underline; text-underline-offset: 5px; }
-.hero-section { color: white; background: linear-gradient(115deg, #17324d, #28678d); }
+.nav-link:hover, .nav-link:focus, .nav-link.active {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Hero styling visually separates the home-page introduction from the content below. */
+.hero-section {
+  color: white;
+  background: linear-gradient(115deg, #17324d, #28678d);
+}
 .hero-section .lead { max-width: 650px; color: rgba(255,255,255,.88); }
-.eyebrow { color: var(--campus-blue); font-size: .76rem; font-weight: 800; letter-spacing: .12em; }
+
+/* Reusable eyebrow labels establish a small visual hierarchy above headings. */
+.eyebrow {
+  color: var(--campus-blue);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
 .hero-section .eyebrow { color: var(--campus-gold); }
-.feature-card { display: block; height: 100%; padding: 1.35rem; color: inherit; text-decoration: none; background: #fff; border: 1px solid #e1e7ed; border-radius: 1rem; transition: transform .15s ease, box-shadow .15s ease; }
-.feature-card:hover, .feature-card:focus { color: inherit; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(23,50,77,.1); }
+
+/* Feature cards act as large clickable navigation links on the home page. */
+.feature-card {
+  display: block;
+  height: 100%;
+  padding: 1.35rem;
+  color: inherit;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #e1e7ed;
+  border-radius: 1rem;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.feature-card:hover, .feature-card:focus {
+  color: inherit;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(23,50,77,.1);
+}
 .feature-card p { color: var(--campus-muted); font-size: .94rem; }
 .feature-icon { display: inline-block; margin-bottom: .7rem; font-size: 2rem; }
 .text-link { color: var(--campus-blue); font-weight: 700; text-decoration: none; }
 .text-link:hover { text-decoration: underline; }
-.content-panel { padding: 1.35rem; background: #fff; border: 1px solid #e1e7ed; border-radius: 1rem; box-shadow: 0 4px 14px rgba(23,50,77,.035); }
+
+/* White content panels provide a consistent surface for cards and page sections. */
+.content-panel {
+  padding: 1.35rem;
+  background: #fff;
+  border: 1px solid #e1e7ed;
+  border-radius: 1rem;
+  box-shadow: 0 4px 14px rgba(23,50,77,.035);
+}
+
+/* Page headings create consistent spacing and typography across inner pages. */
 .page-heading { margin-bottom: 2rem; }
 .page-heading h1 { font-weight: 800; color: var(--campus-navy); }
 .page-heading p:last-child { color: var(--campus-muted); max-width: 680px; }
+
+/* Weather reading emphasizes the live temperature returned by the API. */
 .weather-reading { display: flex; align-items: center; gap: 1rem; margin: 1rem 0; }
 #weather-temp { color: var(--campus-navy); font-size: 3rem; font-weight: 800; }
+
+/* Small visual components style the home-page event previews and category labels. */
 .event-preview { display: flex; align-items: center; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid #e8edf1; }
 .event-preview:last-of-type { margin-bottom: .8rem; }
 .date-tile { display: grid; min-width: 55px; padding: .45rem; text-align: center; color: var(--campus-navy); background: #edf3f8; border-radius: .7rem; }
 .date-tile strong { font-size: 1.35rem; line-height: 1.1; }
 .date-tile span { font-size: .7rem; font-weight: 800; }
 .pill { display: inline-block; padding: .25rem .65rem; color: var(--campus-blue); background: #eaf2f8; border-radius: 50rem; font-size: .75rem; font-weight: 700; }
+
+/* Map container needs a defined height so Leaflet can render its tiles. */
 .campus-map { min-height: 420px; width: 100%; border-radius: .75rem; background: #e8eef2; }
+
+/* Footer styling is shared by all pages. */
 .site-footer { margin-top: 2rem; padding: 1.3rem 0; color: #eaf0f5; background: var(--campus-navy); font-size: .9rem; }
+
+/* Make keyboard focus easy to see when navigating links, buttons, and form controls. */
 :focus-visible { outline: 3px solid var(--campus-gold); outline-offset: 3px; }
+
+/* Small-screen adjustments reduce oversized content and keep the map usable on phones. */
 @media (max-width: 575.98px) {
   .hero-section .display-5 { font-size: 2.2rem; }
   .content-panel { padding: 1rem; }
