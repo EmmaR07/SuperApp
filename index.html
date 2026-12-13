@@ -1,16 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Set character encoding and mobile viewport for consistent responsive rendering. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CampusConnect brings campus events, dining information, maps, and student resources together.">
   <title>CampusConnect | Home</title>
   <!-- Bootstrap provides responsive layout and accessible UI components. -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Load the project's custom styles after Bootstrap so local styles can override defaults. -->
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-  <!-- Shared navigation appears on every page. -->
+  <!-- Shared navigation appears on every page and collapses on smaller screens. -->
   <nav class="navbar navbar-expand-lg navbar-dark campus-nav">
     <div class="container">
       <a class="navbar-brand fw-bold" href="index.html">CampusConnect</a>
@@ -29,7 +31,9 @@
     </div>
   </nav>
 
+  <!-- Main landmark contains the page's primary content. -->
   <main>
+    <!-- Hero introduces the purpose of the application and links to a key feature. -->
     <section class="hero-section">
       <div class="container py-5">
         <p class="eyebrow">YOUR CAMPUS, ALL IN ONE PLACE</p>
@@ -39,6 +43,7 @@
       </div>
     </section>
 
+    <!-- Feature cards provide quick links to each major area of CampusConnect. -->
     <section class="container py-5">
       <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
         <div><p class="eyebrow mb-1">QUICK ACCESS</p><h2 class="h3 mb-0">What do you need today?</h2></div>
@@ -51,12 +56,14 @@
       </div>
     </section>
 
+    <!-- Weather and event highlights give users useful information at a glance. -->
     <section class="container pb-5">
       <div class="row g-4">
         <div class="col-lg-5">
           <div class="content-panel h-100">
             <p class="eyebrow mb-1">LOCAL WEATHER</p>
             <h2 class="h4">Campus weather</h2>
+            <!-- The live region announces weather updates to assistive technology. -->
             <p id="weather-status" class="small text-secondary" role="status" aria-live="polite">Loading current weather…</p>
             <div class="weather-reading"><span id="weather-temp">--°</span><span id="weather-description">Weather information will appear here.</span></div>
             <p class="small text-secondary mb-0">Weather data provided by Open-Meteo. The starter coordinates are for Newberry, South Carolina; update them for your campus.</p>
@@ -66,6 +73,7 @@
           <div class="content-panel h-100">
             <p class="eyebrow mb-1">CAMPUS HIGHLIGHTS</p>
             <h2 class="h4">Coming up</h2>
+            <!-- These cards are sample content until an official campus events feed is connected. -->
             <div class="event-preview"><div class="date-tile"><strong>18</strong><span>NOV</span></div><div><h3 class="h6 mb-1">Campus community gathering</h3><p class="small text-secondary mb-0">Student Center · Sample event</p></div></div>
             <div class="event-preview"><div class="date-tile"><strong>20</strong><span>NOV</span></div><div><h3 class="h6 mb-1">Home athletics event</h3><p class="small text-secondary mb-0">Athletic Center · Sample event</p></div></div>
             <a href="events.html" class="text-link">See all events →</a>
@@ -75,8 +83,11 @@
     </section>
   </main>
 
+  <!-- Shared footer includes a year populated by main.js. -->
   <footer class="site-footer"><div class="container d-flex flex-wrap justify-content-between gap-2"><span>© <span id="current-year"></span> CampusConnect</span><span>A student-focused campus life guide.</span></div></footer>
+  <!-- Bootstrap bundle enables the responsive navigation toggle. -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Shared and page-specific scripts are loaded at the end so the page markup exists first. -->
   <script src="js/main.js"></script>
   <script src="js/weather.js"></script>
 </body>
