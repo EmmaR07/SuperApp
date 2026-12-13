@@ -1,15 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <!-- Document metadata supports browser rendering, mobile layout, and search descriptions. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CampusConnect campus life information.">
+  <meta name="description" content="CampusConnect campus events and activities.">
   <title>CampusConnect | Events</title>
+  <!-- Bootstrap supplies the responsive grid and form styles used on this page. -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
+  <!-- Consistent site navigation makes all five pages reachable. -->
   <nav class="navbar navbar-expand-lg navbar-dark campus-nav">
     <div class="container">
       <a class="navbar-brand fw-bold" href="index.html">CampusConnect</a>
@@ -25,29 +27,38 @@
       </div>
     </div>
   </nav>
-<main class="container py-5">
 
-  <!-- Event search and category filters are progressively enhanced with JavaScript. -->
-  <header class="page-heading"><p class="eyebrow">GET INVOLVED</p><h1>Campus Events</h1><p>Find activities, athletics, club meetings, and campus-wide events.</p></header>
-  <section class="content-panel mb-4" aria-label="Event search and filters">
-    <div class="row g-3 align-items-end">
-      <div class="col-md-7"><label for="event-search" class="form-label">Search events</label><input id="event-search" class="form-control" type="search" placeholder="Try volleyball, club, or social"></div>
-      <div class="col-md-5"><label for="event-category" class="form-label">Filter by category</label><select id="event-category" class="form-select"><option value="all">All categories</option><option value="sports">Sports</option><option value="clubs">Clubs</option><option value="social">Social</option><option value="academic">Academic</option></select></div>
-    </div>
-    <p id="event-count" class="small text-secondary mt-3 mb-0" role="status" aria-live="polite">Showing sample events.</p>
-  </section>
-  <section><h2 class="h3 mb-3">Upcoming events</h2><div id="event-list" class="row g-3">
-    <div class="col-md-6 event-item" data-category="social"><article class="content-panel h-100"><span class="pill">Social</span><h3 class="h5 mt-3">Campus Community Gathering</h3><p class="text-secondary small">November 18 · Student Center</p><p>Meet other students and take part in campus activities.</p><button class="btn btn-outline-primary btn-sm save-event" type="button" data-event="Campus Community Gathering">Save event</button></article></div>
-    <div class="col-md-6 event-item" data-category="sports"><article class="content-panel h-100"><span class="pill">Sports</span><h3 class="h5 mt-3">Home Athletics Event</h3><p class="text-secondary small">November 20 · Athletic Center</p><p>Support campus athletes at an upcoming home event.</p><button class="btn btn-outline-primary btn-sm save-event" type="button" data-event="Home Athletics Event">Save event</button></article></div>
-    <div class="col-md-6 event-item" data-category="clubs"><article class="content-panel h-100"><span class="pill">Clubs</span><h3 class="h5 mt-3">Student Organization Meetup</h3><p class="text-secondary small">November 22 · Campus Hall</p><p>Learn about student organizations and ways to get involved.</p><button class="btn btn-outline-primary btn-sm save-event" type="button" data-event="Student Organization Meetup">Save event</button></article></div>
-    <div class="col-md-6 event-item" data-category="academic"><article class="content-panel h-100"><span class="pill">Academic</span><h3 class="h5 mt-3">Study Skills Workshop</h3><p class="text-secondary small">November 24 · Library</p><p>Pick up practical strategies for planning and studying.</p><button class="btn btn-outline-primary btn-sm save-event" type="button" data-event="Study Skills Workshop">Save event</button></article></div>
-  </div></section>
-  <p class="small text-secondary mt-4">These are demonstration events, not verified college listings. Replace them with approved campus calendar data before launch.</p>
+  <main class="container py-5">
+    <!-- Page heading introduces the content and gives the page one primary heading. -->
+    <header class="page-heading"><p class="eyebrow">GET INVOLVED</p><h1>Campus Events</h1><p>Find activities, athletics, club meetings, and campus-wide events.</p></header>
 
-</main>
-<footer class="site-footer"><div class="container d-flex flex-wrap justify-content-between gap-2"><span>© <span id="current-year"></span> CampusConnect</span><span>A student-focused campus life guide.</span></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/main.js"></script>
-<script src="js/events.js"></script>
+    <!-- Event search and category filters are progressively enhanced with JavaScript. -->
+    <section class="content-panel mb-4" aria-label="Event search and filters">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-7"><label for="event-search" class="form-label">Search events</label><input id="event-search" class="form-control" type="search" placeholder="Try volleyball, club, or social"></div>
+        <div class="col-md-5"><label for="event-category" class="form-label">Filter by category</label><select id="event-category" class="form-select"><option value="all">All categories</option><option value="sports">Sports</option><option value="clubs">Clubs</option><option value="social">Social</option><option value="academic">Academic</option></select></div>
+      </div>
+      <!-- The live status announces how many event cards remain visible after filtering. -->
+      <p id="event-count" class="small text-secondary mt-3 mb-0" role="status" aria-live="polite">Showing sample events.</p>
+    </section>
+
+    <!-- Each event card uses a data-category value read by events.js. -->
+    <section>
+      <h2 class="h3 mb-3">Upcoming events</h2>
+      <div id="event-list" class="row g-3">
+        <div class="col-md-6 event-item" data-category="social"><article class="content-panel h-100"><span class="pill">Social</span><h3 class="h5 mt-3">Campus Community Gathering</h3><p class="text-secondary small">November 18 · Student Center</p><p>Meet other students and take part in campus activities.</p><button class="btn btn-outline-primary btn-sm save-event" type="button" data-event="Campus Community Gathering">Save event</button></article></div>
+        <div class="col-md-6 event-item" data-category="sports"><article class="content-panel h-100"><span class="pill">Sports</span><h3 class="h5 mt-3">Home Athletics Event</h3><p class="text-secondary small">November 20 · Athletic Center</p><p>Support campus athletes at an upcoming home event.</p><button class="btn btn-outline-primary btn-sm save-event" type="button" data-event="Home Athletics Event">Save event</button></article></div>
+        <div class="col-md-6 event-item" data-category="clubs"><article class="content-panel h-100"><span class="pill">Clubs</span><h3 class="h5 mt-3">Student Organization Meetup</h3><p class="text-secondary small">November 22 · Campus Hall</p><p>Learn about student organizations and ways to get involved.</p><button class="btn btn-outline-primary btn-sm save-event" type="button" data-event="Student Organization Meetup">Save event</button></article></div>
+        <div class="col-md-6 event-item" data-category="academic"><article class="content-panel h-100"><span class="pill">Academic</span><h3 class="h5 mt-3">Study Skills Workshop</h3><p class="text-secondary small">November 24 · Library</p><p>Pick up practical strategies for planning and studying.</p><button class="btn btn-outline-primary btn-sm save-event" type="button" data-event="Study Skills Workshop">Save event</button></article></div>
+      </div>
+    </section>
+    <p class="small text-secondary mt-4">These are demonstration events, not verified college listings. Replace them with approved campus calendar data before launch.</p>
+  </main>
+
+  <!-- Footer year and save-event behavior are shared with the other pages. -->
+  <footer class="site-footer"><div class="container d-flex flex-wrap justify-content-between gap-2"><span>© <span id="current-year"></span> CampusConnect</span><span>A student-focused campus life guide.</span></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
 </body>
 </html>
